@@ -1,30 +1,30 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:smart_bike_car_rental/main.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_bike_car_rental/pages/login_page.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Sign Up opens the account creation page', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    final signUpButton = find.text('Sign Up');
+    await tester.ensureVisible(signUpButton);
+    await tester.tap(signUpButton);
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.text('Create Account'), findsOneWidget);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('Forget Password opens the password reset page', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+    final forgotPasswordButton = find.text('Forget Password?');
+    await tester.ensureVisible(forgotPasswordButton);
+    await tester.tap(forgotPasswordButton);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Enter your email to receive a reset link.'),
+      findsOneWidget,
+    );
   });
 }
