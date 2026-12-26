@@ -1,6 +1,6 @@
-
 import 'package:material_ui/material_ui.dart';
-import 'pages/splash_screen_page.dart';
+
+import 'pages/dashboard_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -13,13 +13,14 @@ class MyApp extends StatelessWidget {
 
       theme: ThemeData(
         useMaterial3: true,
-        fontFamily: 'Roboto',
+        fontFamily: 'Poppins',
+        scaffoldBackgroundColor: const Color(0xFFF7F8FC),
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF537FC7),
         ),
       ),
 
-      home: const SplashScreenPage(),
+      home: const DashboardPage(),
     );
   }
 }
