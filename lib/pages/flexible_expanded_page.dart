@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+
 /// Main ride discovery page shown after a successful login.
 class FlexibleExpandedPage extends StatefulWidget {
   const FlexibleExpandedPage({super.key});
@@ -86,9 +87,18 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
           }
         },
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.explore_outlined), label: 'Explore'),
-          BottomNavigationBarItem(icon: Icon(Icons.calendar_month_outlined), label: 'Bookings'),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profile'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.explore_outlined),
+            label: 'Explore',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.calendar_month_outlined),
+            label: 'Bookings',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            label: 'Profile',
+          ),
         ],
       ),
     );
@@ -111,8 +121,14 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Sawari', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              Text('Your next ride starts here', style: TextStyle(color: Colors.black54, fontSize: 12)),
+              Text(
+                'Sawari',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              Text(
+                'Your next ride starts here',
+                style: TextStyle(color: Colors.black54, fontSize: 12),
+              ),
             ],
           ),
         ),
@@ -131,9 +147,19 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
     return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Find your ride', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Color(0xFF20212A))),
+        Text(
+          'Find your ride',
+          style: TextStyle(
+            fontSize: 26,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF20212A),
+          ),
+        ),
         SizedBox(height: 6),
-        Text('Choose a car, bike, or scooter for your next trip.', style: TextStyle(color: Colors.black54)),
+        Text(
+          'Choose a car, bike, or scooter for your next trip.',
+          style: TextStyle(color: Colors.black54),
+        ),
       ],
     );
   }
@@ -147,13 +173,19 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
         filled: true,
         fillColor: Colors.white,
         contentPadding: const EdgeInsets.symmetric(vertical: 15),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide.none,
+        ),
       ),
     );
   }
 
   Widget _buildSectionTitle(String title) {
-    return Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold));
+    return Text(
+      title,
+      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+    );
   }
 
   Widget _buildCategories() {
@@ -172,7 +204,9 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
             onSelected: (_) => setState(() => _selectedCategory = category),
             selectedColor: const Color(0xFF405EB8),
             backgroundColor: Colors.white,
-            labelStyle: TextStyle(color: selected ? Colors.white : Colors.black87),
+            labelStyle: TextStyle(
+              color: selected ? Colors.white : Colors.black87,
+            ),
             showCheckmark: false,
           );
         },
@@ -202,21 +236,49 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(ride.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                      Text(
+                        ride.name,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       const SizedBox(height: 6),
                       Row(
                         children: [
-                          Icon(Icons.location_on_outlined, size: 15, color: Colors.grey.shade600),
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 15,
+                            color: Colors.grey.shade600,
+                          ),
                           const SizedBox(width: 3),
-                          Expanded(child: Text(ride.location, style: const TextStyle(fontSize: 12, color: Colors.black54))),
+                          Expanded(
+                            child: Text(
+                              ride.location,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Colors.black54,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Icon(ride.icon, size: 16, color: const Color(0xFF405EB8)),
+                          Icon(
+                            ride.icon,
+                            size: 16,
+                            color: const Color(0xFF405EB8),
+                          ),
                           const SizedBox(width: 5),
-                          Text(ride.type, style: const TextStyle(fontSize: 12, color: Colors.black54)),
+                          Text(
+                            ride.type,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.black54,
+                            ),
+                          ),
                         ],
                       ),
                     ],
@@ -226,8 +288,17 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(ride.price, style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF405EB8))),
-                    const Text('per day', style: TextStyle(fontSize: 11, color: Colors.black54)),
+                    Text(
+                      ride.price,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF405EB8),
+                      ),
+                    ),
+                    const Text(
+                      'per day',
+                      style: TextStyle(fontSize: 11, color: Colors.black54),
+                    ),
                   ],
                 ),
               ],

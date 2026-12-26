@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'package:smart_bike_car_rental/widgets/app_logo_widgets.dart';
 import 'package:smart_bike_car_rental/widgets/my_textformfield_widget.dart';
+
 import '../models/user_model.dart';
 import '../widgets/my_button_widget.dart';
 import 'login_page.dart';
@@ -23,20 +25,16 @@ class _SignupPageState extends State<SignupPage> {
         emailController.text.isEmpty ||
         passwordController.text.isEmpty ||
         confirmPasswordController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please fill all fields'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Please fill all fields')));
       return;
     }
 
     if (passwordController.text != confirmPasswordController.text) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Passwords do not match'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Passwords do not match')));
       return;
     }
 
@@ -49,16 +47,12 @@ class _SignupPageState extends State<SignupPage> {
     debugPrint('New user: ${user.fullName}');
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Account details saved for this demo'),
-      ),
+      const SnackBar(content: Text('Account details saved for this demo')),
     );
 
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (context) => const LoginPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const LoginPage()),
     );
   }
 
@@ -78,10 +72,7 @@ class _SignupPageState extends State<SignupPage> {
         width: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              Color(0xFF68A2E8),
-              Color(0xFF31558D),
-            ],
+            colors: [Color(0xFF68A2E8), Color(0xFF31558D)],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -138,10 +129,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 25),
 
-                MyButtonWidget(
-                  title: 'Sign Up',
-                  onPressed: signup,
-                ),
+                MyButtonWidget(title: 'Sign Up', onPressed: signup),
 
                 const SizedBox(height: 20),
 

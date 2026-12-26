@@ -1,5 +1,5 @@
-
 import 'package:material_ui/material_ui.dart';
+
 
 class MyButtonWidget extends StatelessWidget {
   final String title;
@@ -21,9 +21,7 @@ class MyButtonWidget extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFFB92727),
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         child: Text(title),
       ),

@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+
+
 class OnboardingIndicator extends StatelessWidget {
   final int currentIndex;
 
-  const OnboardingIndicator({
-    super.key,
-    required this.currentIndex,
-  });
+  const OnboardingIndicator({super.key, required this.currentIndex});
 
   @override
   Widget build(BuildContext context) {

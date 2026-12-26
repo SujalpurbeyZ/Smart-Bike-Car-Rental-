@@ -1,5 +1,6 @@
-
 import 'package:material_ui/material_ui.dart';
+
+
 import '../models/onboarding_model.dart';
 import '../widgets/onboarding_indicator.dart';
 import 'login_page.dart';
@@ -12,7 +13,6 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
-
   final PageController pageController = PageController();
 
   int currentIndex = 0;
@@ -43,9 +43,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   void openLoginPage() {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (context) => const LoginPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const LoginPage()),
     );
   }
 
@@ -88,31 +86,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
     return Column(
       children: [
-
         // Top section
         Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 15,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
           child: Row(
             children: [
-
               if (index == 0)
-                const Icon(
-                  Icons.directions_car_outlined,
-                  color: Colors.white,
-                )
+                const Icon(Icons.directions_car_outlined, color: Colors.white)
               else
                 IconButton(
                   onPressed: previousPage,
-                  icon: const Icon(
-                    Icons.arrow_back,
-                    color: Colors.white,
-                  ),
-                  style: IconButton.styleFrom(
-                    backgroundColor: Colors.white24,
-                  ),
+                  icon: const Icon(Icons.arrow_back, color: Colors.white),
+                  style: IconButton.styleFrom(backgroundColor: Colors.white24),
                 ),
 
               const Spacer(),
@@ -150,10 +135,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   ),
                   child: const Text(
                     '✓ KYC & QR Ready',
-                    style: TextStyle(
-                      color: Colors.green,
-                      fontSize: 11,
-                    ),
+                    style: TextStyle(color: Colors.green, fontSize: 11),
                   ),
                 ),
             ],
@@ -169,10 +151,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               borderRadius: BorderRadius.circular(22),
               child: SizedBox(
                 width: double.infinity,
-                child: Image.asset(
-                  images[index],
-                  fit: BoxFit.cover,
-                ),
+                child: Image.asset(images[index], fit: BoxFit.cover),
               ),
             ),
           ),
@@ -204,10 +183,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               children: [
                 CircleAvatar(
                   backgroundColor: Color(0xFFAD3434),
-                  child: Icon(
-                    Icons.auto_awesome,
-                    color: Colors.white,
-                  ),
+                  child: Icon(Icons.auto_awesome, color: Colors.white),
                 ),
                 SizedBox(width: 12),
                 Expanded(
@@ -224,10 +200,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       SizedBox(height: 4),
                       Text(
                         'Best fit for Pokhara highway • 4 riders',
-                        style: TextStyle(
-                          color: Colors.white70,
-                          fontSize: 10,
-                        ),
+                        style: TextStyle(color: Colors.white70, fontSize: 10),
                       ),
                     ],
                   ),
@@ -259,14 +232,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
           padding: const EdgeInsets.fromLTRB(20, 25, 20, 25),
           decoration: const BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(22),
-            ),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-
               Text(
                 page.title,
                 textAlign: TextAlign.center,
@@ -291,9 +261,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
               const SizedBox(height: 18),
 
-              OnboardingIndicator(
-                currentIndex: currentIndex,
-              ),
+              OnboardingIndicator(currentIndex: currentIndex),
 
               const SizedBox(height: 18),
 
@@ -312,9 +280,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        index == 2 ? 'Get started' : 'Next',
-                      ),
+                      Text(index == 2 ? 'Get started' : 'Next'),
                       if (index != 2) ...[
                         const SizedBox(width: 8),
                         const Icon(Icons.arrow_forward, size: 18),
@@ -338,9 +304,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         borderRadius: BorderRadius.circular(25),
                       ),
                     ),
-                    child: const Text(
-                      'I already have an account',
-                    ),
+                    child: const Text('I already have an account'),
                   ),
                 ),
               ],
@@ -354,10 +318,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Widget vehicleChip(String text, bool selected) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 3),
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 7,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
       decoration: BoxDecoration(
         color: selected ? const Color(0xFF101D30) : Colors.white,
         borderRadius: BorderRadius.circular(20),

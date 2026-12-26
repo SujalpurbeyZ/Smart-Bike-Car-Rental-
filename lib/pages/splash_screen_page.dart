@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+
 import 'onboarding_page.dart';
 
 class SplashScreenPage extends StatefulWidget {
@@ -9,7 +11,6 @@ class SplashScreenPage extends StatefulWidget {
 }
 
 class _SplashScreenPageState extends State<SplashScreenPage> {
-
   @override
   void initState() {
     super.initState();
@@ -19,9 +20,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) => const OnboardingPage(),
-        ),
+        MaterialPageRoute(builder: (context) => const OnboardingPage()),
       );
     });
   }
@@ -34,7 +33,6 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
             const Spacer(),
 
             Container(
@@ -67,20 +65,14 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
 
             const Text(
               'Cars, bikes & scooters across Nepal',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 13,
-              ),
+              style: TextStyle(color: Colors.white, fontSize: 13),
             ),
 
             const Spacer(),
 
             const Text(
               '●  ●  ●',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 12,
-              ),
+              style: TextStyle(color: Colors.white, fontSize: 12),
             ),
 
             const SizedBox(height: 10),

@@ -1,5 +1,5 @@
-
 import 'package:material_ui/material_ui.dart';
+
 
 class AppLogoWidget extends StatelessWidget {
   const AppLogoWidget({super.key});
@@ -8,11 +8,7 @@ class AppLogoWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Icon(
-          Icons.directions_bike,
-          size: 45,
-          color: Colors.white,
-        ),
+        const Icon(Icons.directions_bike, size: 45, color: Colors.white),
         const SizedBox(height: 8),
         const Text(
           'Smart Bike and Car Rental',
