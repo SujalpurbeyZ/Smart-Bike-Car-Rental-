@@ -50,7 +50,7 @@ class _DashboardPageState extends State<DashboardPage> {
       'rating': '4.8',
       'category': 'Cars',
       'image':
-          'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800',
+          'https://img.magnific.com/free-vector/vintage-red-car-white-background_1308-103394.jpg?semt=ais_hybrid&w=740&q=80',
     },
     {
       'name': 'Toyota Fortuner',
