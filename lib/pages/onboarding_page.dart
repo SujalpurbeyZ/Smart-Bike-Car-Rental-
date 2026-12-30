@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-
 import '../models/onboarding_model.dart';
 import '../widgets/onboarding_indicator.dart';
 import 'login_page.dart';
@@ -79,9 +78,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Widget buildOnboardingScreen(int index) {
     final page = onboardingPages[index];
     const images = [
-      'assets/images/car_image.jpg',
-      'assets/images/bike_image.jpg',
-      'assets/images/scooter_page.jpg',
+      'assets/images/hyundai image.jpg',
+      'assets/images/bike images.jpg',
+      'assets/images/scooters.png',
     ];
 
     return Column(

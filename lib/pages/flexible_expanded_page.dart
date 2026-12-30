@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-
 /// Main ride discovery page shown after a successful login.
 class FlexibleExpandedPage extends StatefulWidget {
   const FlexibleExpandedPage({super.key});
@@ -19,15 +18,15 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
       type: 'Cars',
       location: 'Thamel, Kathmandu',
       price: 'NPR 6,500',
-      image: 'assets/images/car_image.jpg',
+      image: 'assets/images/hyundai image.jpg',
       icon: Icons.directions_car_outlined,
     ),
     _Ride(
-      name: 'Royal Enfield Himalayan',
+      name: 'TVS Apache',
       type: 'Bikes',
       location: 'Lakeside, Pokhara',
       price: 'NPR 2,200',
-      image: 'assets/images/bike_image.jpg',
+      image: 'assets/images/bike images.jpg',
       icon: Icons.two_wheeler,
     ),
     _Ride(
@@ -35,7 +34,7 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
       type: 'Scooters',
       location: 'Lazimpat, Kathmandu',
       price: 'NPR 1,200',
-      image: 'assets/images/scooter_page.jpg',
+      image: 'assets/images/scooters.png',
       icon: Icons.two_wheeler,
     ),
   ];

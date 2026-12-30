@@ -1,8 +1,8 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import 'package:intl/intl.dart';
 
+import '../models/vehicle_model.dart';
 import '../widgets/bottom_navigation_widget.dart';
 import '../widgets/vehicle_card.dart';
 import 'explore_page.dart';
@@ -35,51 +35,9 @@ class _DashboardPageState extends State<DashboardPage> {
     'Biratnagar, Nepal',
   ];
 
-  final List<String> categories = [
-    'All',
-    'Cars',
-    'Bikes',
-    'Scooters',
-  ];
+  final List<String> categories = ['All', 'Cars', 'Bikes', 'Scooters'];
 
-  final List<Map<String, String>> vehicles = [
-    {
-      'name': 'Hyundai Creta',
-      'type': 'SUV • Automatic • 5 Seats',
-      'price': 'Rs. 4500',
-      'rating': '4.8',
-      'category': 'Cars',
-      'image':
-          'https://img.magnific.com/free-vector/vintage-red-car-white-background_1308-103394.jpg?semt=ais_hybrid&w=740&q=80',
-    },
-    {
-      'name': 'Toyota Fortuner',
-      'type': 'SUV • Automatic • 7 Seats',
-      'price': 'Rs. 6500',
-      'rating': '4.9',
-      'category': 'Cars',
-      'image':
-          'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800',
-    },
-    {
-      'name': 'Royal Enfield',
-      'type': 'Bike • Manual',
-      'price': 'Rs. 1800',
-      'rating': '4.7',
-      'category': 'Bikes',
-      'image':
-          'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800',
-    },
-    {
-      'name': 'City Scooter',
-      'type': 'Scooter • Automatic',
-      'price': 'Rs. 1000',
-      'rating': '4.6',
-      'category': 'Scooters',
-      'image':
-          'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800',
-    },
-  ];
+  final List<Vehicle> vehicles = Vehicle.sampleVehicles;
 
   final List<Widget> pages = const [
     SizedBox.shrink(),
@@ -99,9 +57,10 @@ class _DashboardPageState extends State<DashboardPage> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             final filteredLocations = locations
-                .where((location) => location
-                    .toLowerCase()
-                    .contains(searchText.toLowerCase()))
+                .where(
+                  (location) =>
+                      location.toLowerCase().contains(searchText.toLowerCase()),
+                )
                 .toList();
 
             return AlertDialog(
@@ -138,14 +97,11 @@ class _DashboardPageState extends State<DashboardPage> {
                     const SizedBox(height: 10),
                     Expanded(
                       child: filteredLocations.isEmpty
-                          ? const Center(
-                              child: Text('No locations found'),
-                            )
+                          ? const Center(child: Text('No locations found'))
                           : ListView.builder(
                               itemCount: filteredLocations.length,
                               itemBuilder: (context, index) {
-                                final location =
-                                    filteredLocations[index];
+                                final location = filteredLocations[index];
 
                                 return ListTile(
                                   leading: const Icon(
@@ -154,10 +110,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                   ),
                                   title: Text(location),
                                   onTap: () {
-                                    Navigator.pop(
-                                      dialogContext,
-                                      location,
-                                    );
+                                    Navigator.pop(dialogContext, location);
                                   },
                                 );
                               },
@@ -187,9 +140,7 @@ class _DashboardPageState extends State<DashboardPage> {
       context: context,
       initialDate: selectedDate ?? DateTime.now(),
       firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(
-        const Duration(days: 365),
-      ),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
       helpText: 'Select Pickup Date',
       builder: (context, child) {
         return Theme(
@@ -219,9 +170,7 @@ class _DashboardPageState extends State<DashboardPage> {
     if (selectedLocation == null || selectedDate == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-            'Please select destination and pickup date.',
-          ),
+          content: Text('Please select destination and pickup date.'),
           backgroundColor: Colors.redAccent,
         ),
       );
@@ -236,9 +185,7 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: selectedIndex == 0
-          ? buildHomePage()
-          : pages[selectedIndex],
+      body: selectedIndex == 0 ? buildHomePage() : pages[selectedIndex],
 
       bottomNavigationBar: BottomNavigationWidget(
         selectedIndex: selectedIndex,
@@ -255,13 +202,15 @@ class _DashboardPageState extends State<DashboardPage> {
     final filteredVehicles = selectedCategory == 'All'
         ? vehicles
         : vehicles
-            .where((vehicle) =>
-                vehicle['category'] == selectedCategory)
-            .toList();
+              .where(
+                (vehicle) =>
+                    _categoryName(vehicle.category) == selectedCategory,
+              )
+              .toList();
 
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -286,14 +235,16 @@ class _DashboardPageState extends State<DashboardPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Welcome back!',
+                        'GOOD MORNING',
                         style: TextStyle(
-                          color: Colors.grey,
-                          fontSize: 12,
+                          color: Color(0xFF6D7787),
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1,
                         ),
                       ),
                       Text(
-                        'Find your vehicle',
+                        'Find your next ride',
                         style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.bold,
@@ -311,15 +262,27 @@ class _DashboardPageState extends State<DashboardPage> {
 
             const SizedBox(height: 25),
 
+            const Text(
+              'Where to next?',
+              style: TextStyle(
+                color: Color(0xFF17243A),
+                fontSize: 23,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 5),
+            const Text(
+              'Pick a place and we will find the ride.',
+              style: TextStyle(color: Color(0xFF6D7787), fontSize: 13),
+            ),
+            const SizedBox(height: 16),
+
             // LOCATION
             InkWell(
               onTap: selectLocation,
               child: Row(
                 children: [
-                  const Icon(
-                    Icons.location_on,
-                    color: Color(0xFF537FC7),
-                  ),
+                  const Icon(Icons.location_on, color: Color(0xFF537FC7)),
                   const SizedBox(width: 5),
                   Expanded(
                     child: Text(
@@ -342,7 +305,14 @@ class _DashboardPageState extends State<DashboardPage> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF17243A).withValues(alpha: 0.05),
+                    blurRadius: 18,
+                    offset: const Offset(0, 7),
+                  ),
+                ],
               ),
               child: Column(
                 children: [
@@ -351,15 +321,11 @@ class _DashboardPageState extends State<DashboardPage> {
                     onTap: selectLocation,
                     child: Row(
                       children: [
-                        const Icon(
-                          Icons.search,
-                          color: Color(0xFF537FC7),
-                        ),
+                        const Icon(Icons.search, color: Color(0xFF537FC7)),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            selectedLocation ??
-                                'Where do you want to go?',
+                            selectedLocation ?? 'Where do you want to go?',
                             style: TextStyle(
                               color: selectedLocation == null
                                   ? Colors.grey
@@ -379,17 +345,14 @@ class _DashboardPageState extends State<DashboardPage> {
                     onTap: selectPickupDate,
                     child: Row(
                       children: [
-                        const Icon(
-                          Icons.calendar_month_outlined,
-                        ),
+                        const Icon(Icons.calendar_month_outlined),
                         const SizedBox(width: 10),
                         const Text('Pickup date'),
                         const Spacer(),
                         Text(
                           selectedDate == null
                               ? 'Select date'
-                              : DateFormat('dd MMM yyyy')
-                                  .format(selectedDate!),
+                              : DateFormat('dd MMM yyyy').format(selectedDate!),
                           style: const TextStyle(
                             color: Color(0xFF537FC7),
                             fontWeight: FontWeight.w600,
@@ -409,9 +372,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF537FC7),
                         foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 14,
-                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -430,7 +391,11 @@ class _DashboardPageState extends State<DashboardPage> {
               width: double.infinity,
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: const Color(0xFF537FC7),
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF17243A), Color(0xFF315DB5)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: const Row(
@@ -449,20 +414,13 @@ class _DashboardPageState extends State<DashboardPage> {
                         ),
                         SizedBox(height: 8),
                         Text(
-                          'Choose your ride and enjoy your journey.',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                          ),
+                          'Your ride is ready. Make the most of the journey.',
+                          style: TextStyle(color: Colors.white, fontSize: 12),
                         ),
                       ],
                     ),
                   ),
-                  Icon(
-                    Icons.directions_car,
-                    color: Colors.white,
-                    size: 55,
-                  ),
+                  Icon(Icons.directions_car, color: Colors.white, size: 55),
                 ],
               ),
             ),
@@ -471,11 +429,8 @@ class _DashboardPageState extends State<DashboardPage> {
 
             // CATEGORIES
             const Text(
-              'Categories',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              'Choose your ride',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 12),
@@ -485,12 +440,10 @@ class _DashboardPageState extends State<DashboardPage> {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: categories.length,
-                separatorBuilder: (_, __) =>
-                    const SizedBox(width: 10),
+                separatorBuilder: (_, _) => const SizedBox(width: 10),
                 itemBuilder: (context, index) {
                   final category = categories[index];
-                  final isSelected =
-                      selectedCategory == category;
+                  final isSelected = selectedCategory == category;
 
                   return ChoiceChip(
                     label: Text(category),
@@ -502,9 +455,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     },
                     selectedColor: const Color(0xFF537FC7),
                     labelStyle: TextStyle(
-                      color: isSelected
-                          ? Colors.white
-                          : Colors.black87,
+                      color: isSelected ? Colors.white : Colors.black87,
                     ),
                   );
                 },
@@ -518,11 +469,8 @@ class _DashboardPageState extends State<DashboardPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  'Popular Vehicles',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  'Popular near you',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 TextButton(
                   onPressed: () {
@@ -538,7 +486,7 @@ class _DashboardPageState extends State<DashboardPage> {
             const SizedBox(height: 12),
 
             SizedBox(
-              height: 250,
+              height: 280,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: filteredVehicles.length,
@@ -546,11 +494,11 @@ class _DashboardPageState extends State<DashboardPage> {
                   final vehicle = filteredVehicles[index];
 
                   return VehicleCard(
-                    name: vehicle['name']!,
-                    type: vehicle['type']!,
-                    price: vehicle['price']!,
-                    rating: vehicle['rating']!,
-                    image: vehicle['image']!,
+                    name: vehicle.name,
+                    type: vehicle.description,
+                    price: 'NPR ${vehicle.pricePerDay}',
+                    rating: vehicle.rating.toStringAsFixed(1),
+                    image: vehicle.imageUrl,
                   );
                 },
               ),
@@ -561,5 +509,13 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
       ),
     );
+  }
+
+  String _categoryName(VehicleCategory category) {
+    return switch (category) {
+      VehicleCategory.car => 'Cars',
+      VehicleCategory.bike => 'Bikes',
+      VehicleCategory.scooter => 'Scooters',
+    };
   }
 }

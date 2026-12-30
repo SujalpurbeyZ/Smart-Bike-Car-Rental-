@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-
 import 'onboarding_page.dart';
 
 class SplashScreenPage extends StatefulWidget {
@@ -39,7 +38,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
               height: 75,
               width: 75,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.15),
+                color: Colors.white.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white54),
               ),

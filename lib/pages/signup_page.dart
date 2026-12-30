@@ -19,15 +19,19 @@ class _SignupPageState extends State<SignupPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
+  String? selectedGender;
 
   void signup() {
     if (nameController.text.isEmpty ||
         emailController.text.isEmpty ||
         passwordController.text.isEmpty ||
-        confirmPasswordController.text.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please fill all fields')));
+        confirmPasswordController.text.isEmpty ||
+        selectedGender == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please complete all fields and select a gender'),
+        ),
+      );
       return;
     }
 
@@ -40,6 +44,7 @@ class _SignupPageState extends State<SignupPage> {
 
     final user = UserModel(
       fullName: nameController.text,
+      gender: selectedGender!,
       email: emailController.text,
       password: passwordController.text,
     );
@@ -102,6 +107,64 @@ class _SignupPageState extends State<SignupPage> {
                 MyTextFormFieldWidget(
                   hintText: 'Full Name',
                   controller: nameController,
+                ),
+
+                const SizedBox(height: 15),
+
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Gender',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<String>(
+                    segments: const [
+                      ButtonSegment(
+                        value: 'Male',
+                        label: Text('Male'),
+                        icon: Icon(Icons.male),
+                      ),
+                      ButtonSegment(
+                        value: 'Female',
+                        label: Text('Female'),
+                        icon: Icon(Icons.female),
+                      ),
+                    ],
+                    selected: selectedGender == null
+                        ? const {}
+                        : {selectedGender!},
+                    emptySelectionAllowed: true,
+                    showSelectedIcon: false,
+                    onSelectionChanged: (selection) {
+                      setState(() {
+                        selectedGender = selection.isEmpty
+                            ? null
+                            : selection.first;
+                      });
+                    },
+                    style: ButtonStyle(
+                      foregroundColor: WidgetStateProperty.resolveWith(
+                        (states) => states.contains(WidgetState.selected)
+                            ? const Color(0xFF31558D)
+                            : Colors.white,
+                      ),
+                      backgroundColor: WidgetStateProperty.resolveWith(
+                        (states) => states.contains(WidgetState.selected)
+                            ? Colors.white
+                            : Colors.white.withValues(alpha: 0.12),
+                      ),
+                      side: WidgetStatePropertyAll(
+                        BorderSide(color: Colors.white.withValues(alpha: 0.7)),
+                      ),
+                    ),
+                  ),
                 ),
 
                 const SizedBox(height: 15),

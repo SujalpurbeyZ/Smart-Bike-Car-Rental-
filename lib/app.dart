@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-
-import 'pages/dashboard_page.dart';
+import 'package:smart_bike_car_rental/pages/splash_screen_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -13,14 +12,18 @@ class MyApp extends StatelessWidget {
 
       theme: ThemeData(
         useMaterial3: true,
-        fontFamily: 'Poppins',
+        fontFamily: 'OpenSans',
         scaffoldBackgroundColor: const Color(0xFFF7F8FC),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF537FC7),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF537FC7)),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFF7F8FC),
+          foregroundColor: Color(0xFF17243A),
+          elevation: 0,
+          centerTitle: false,
         ),
       ),
 
-      home: const DashboardPage(),
+      home: const SplashScreenPage(),
     );
   }
 }

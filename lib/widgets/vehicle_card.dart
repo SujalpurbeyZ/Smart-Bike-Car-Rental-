@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-
-
 class VehicleCard extends StatelessWidget {
   final String name;
   final String type;
@@ -38,22 +36,26 @@ class VehicleCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(18),
-            ),
-            child: Image.network(
-              image,
-              height: 135,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
-                  height: 135,
-                  color: Colors.grey.shade200,
-                  child: const Icon(Icons.directions_car, size: 50),
-                );
-              },
-            ),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+            child: image.startsWith('assets/')
+                ? Image.asset(
+                    image,
+                    height: 135,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return _imageFallback();
+                    },
+                  )
+                : Image.network(
+                    image,
+                    height: 135,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return _imageFallback();
+                    },
+                  ),
           ),
 
           Padding(
@@ -71,10 +73,7 @@ class VehicleCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   type,
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
                 ),
                 const SizedBox(height: 10),
 
@@ -83,20 +82,21 @@ class VehicleCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Icon(
-                          Icons.star,
-                          color: Colors.orange,
-                          size: 17,
-                        ),
+                        const Icon(Icons.star, color: Colors.orange, size: 17),
                         const SizedBox(width: 4),
                         Text(rating),
                       ],
                     ),
-                    Text(
-                      '$price / day',
-                      style: const TextStyle(
-                        color: Color(0xFF537FC7),
-                        fontWeight: FontWeight.w700,
+                    Flexible(
+                      child: Text(
+                        '$price / day',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.end,
+                        style: const TextStyle(
+                          color: Color(0xFF537FC7),
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],
@@ -106,6 +106,14 @@ class VehicleCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _imageFallback() {
+    return Container(
+      height: 135,
+      color: Colors.grey.shade200,
+      child: const Icon(Icons.directions_car, size: 50),
     );
   }
 }
