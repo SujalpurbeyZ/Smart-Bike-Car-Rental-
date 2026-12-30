@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/onboarding_model.dart';
+import '../theme/app_colors.dart';
 import '../widgets/onboarding_indicator.dart';
 import 'login_page.dart';
 
@@ -16,8 +17,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   int currentIndex = 0;
 
-  final Color blueColor = const Color(0xFF405EB8);
-  final Color redColor = const Color(0xFFAD3434);
+  final Color blueColor = AppColors.primary;
 
   void nextPage() {
     if (currentIndex < 2) {
@@ -129,12 +129,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     vertical: 7,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFB9E9C2),
+                    color: AppColors.primarySoft,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: const Text(
                     '✓ KYC & QR Ready',
-                    style: TextStyle(color: Colors.green, fontSize: 11),
+                    style: TextStyle(
+                      color: AppColors.primaryDark,
+                      fontSize: 11,
+                    ),
                   ),
                 ),
             ],
@@ -175,13 +178,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
             margin: const EdgeInsets.all(15),
             padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
-              color: const Color(0xFF101D30),
+              color: AppColors.primaryDark,
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Row(
               children: [
                 CircleAvatar(
-                  backgroundColor: Color(0xFFAD3434),
+                  backgroundColor: AppColors.primaryLight,
                   child: Icon(Icons.auto_awesome, color: Colors.white),
                 ),
                 SizedBox(width: 12),
@@ -242,7 +245,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 style: const TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF20212A),
+                  color: AppColors.textPrimary,
                 ),
               ),
 
@@ -253,7 +256,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 12,
-                  color: Colors.black54,
+                  color: AppColors.textSecondary,
                   height: 1.5,
                 ),
               ),
@@ -270,7 +273,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 child: ElevatedButton(
                   onPressed: nextPage,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: redColor,
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(25),
@@ -319,13 +322,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
       margin: const EdgeInsets.symmetric(horizontal: 3),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
       decoration: BoxDecoration(
-        color: selected ? const Color(0xFF101D30) : Colors.white,
+        color: selected ? AppColors.primaryDark : Colors.white,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
         text,
         style: TextStyle(
-          color: selected ? Colors.white : Colors.black,
+          color: selected ? Colors.white : AppColors.textPrimary,
           fontSize: 11,
         ),
       ),

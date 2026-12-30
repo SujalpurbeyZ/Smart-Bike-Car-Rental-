@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+
 class AiBanner extends StatelessWidget {
   final VoidCallback onTap;
 
@@ -8,7 +10,7 @@ class AiBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFFC72E32),
+      color: AppColors.primary,
       borderRadius: BorderRadius.circular(22),
       child: InkWell(
         onTap: onTap,
@@ -21,12 +23,12 @@ class AiBanner extends StatelessWidget {
                 height: 55,
                 width: 55,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF101827),
+                  color: AppColors.primaryDark,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Icon(
                   Icons.auto_awesome,
-                  color: Color(0xFFFFB547),
+                  color: AppColors.primarySoft,
                   size: 27,
                 ),
               ),

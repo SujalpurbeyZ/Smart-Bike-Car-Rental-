@@ -16,8 +16,9 @@ class BottomNavigationWidget extends StatelessWidget {
       height: 70,
       selectedIndex: selectedIndex,
       onDestinationSelected: onItemSelected,
-      backgroundColor: Colors.white,
-      indicatorColor: const Color(0xFFE8EEFA),
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      indicatorColor: Theme.of(context).colorScheme.secondary
+          .withValues(alpha: 0.15),
 
       destinations: const [
         NavigationDestination(

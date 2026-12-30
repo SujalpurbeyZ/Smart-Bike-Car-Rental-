@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+
 class ChatPage extends StatefulWidget {
   const ChatPage({super.key});
 
@@ -49,13 +51,13 @@ class _ChatPageState extends State<ChatPage> {
             child: Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF17243A),
+                color: AppColors.primaryDark,
                 borderRadius: BorderRadius.circular(18),
               ),
               child: const Row(
                 children: [
                   CircleAvatar(
-                    backgroundColor: Color(0xFF30496F),
+                    backgroundColor: AppColors.primary,
                     child: Icon(Icons.support_agent, color: Colors.white),
                   ),
                   SizedBox(width: 12),
@@ -78,7 +80,7 @@ class _ChatPageState extends State<ChatPage> {
                       ],
                     ),
                   ),
-                  Icon(Icons.circle, color: Color(0xFF64D39B), size: 10),
+                  Icon(Icons.circle, color: AppColors.primaryLight, size: 10),
                 ],
               ),
             ),
@@ -114,16 +116,16 @@ class _ChatPageState extends State<ChatPage> {
                     ),
                     decoration: BoxDecoration(
                       color: isSupportMessage
-                          ? Colors.white
-                          : const Color(0xFF537FC7),
+                          ? AppColors.surface
+                          : AppColors.primary,
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(
                       _messages[index],
                       style: TextStyle(
                         color: isSupportMessage
-                            ? const Color(0xFF344054)
-                            : Colors.white,
+                            ? AppColors.textPrimary
+                            : AppColors.surface,
                       ),
                     ),
                   ),

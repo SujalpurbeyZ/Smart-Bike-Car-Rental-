@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../models/vehicle_model.dart';
+import '../theme/app_colors.dart';
 import '../widgets/bottom_navigation_widget.dart';
 import '../widgets/vehicle_card.dart';
 import 'explore_page.dart';
@@ -82,7 +83,7 @@ class _DashboardPageState extends State<DashboardPage> {
                         hintText: 'Search destination...',
                         prefixIcon: const Icon(
                           Icons.search,
-                          color: Color(0xFF537FC7),
+                          color: AppColors.primary,
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -106,7 +107,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                 return ListTile(
                                   leading: const Icon(
                                     Icons.location_on,
-                                    color: Color(0xFF537FC7),
+                                    color: AppColors.primary,
                                   ),
                                   title: Text(location),
                                   onTap: () {
@@ -146,9 +147,9 @@ class _DashboardPageState extends State<DashboardPage> {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Color(0xFF537FC7),
-              onPrimary: Colors.white,
-              surface: Colors.white,
+              primary: AppColors.primary,
+              onPrimary: AppColors.surface,
+              surface: AppColors.surface,
             ),
           ),
           child: child!,
@@ -171,7 +172,7 @@ class _DashboardPageState extends State<DashboardPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please select destination and pickup date.'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: AppColors.primaryDark,
         ),
       );
       return;
@@ -221,12 +222,12 @@ class _DashboardPageState extends State<DashboardPage> {
                   height: 48,
                   width: 48,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8EEFA),
+                    color: AppColors.primarySoft,
                     borderRadius: BorderRadius.circular(15),
                   ),
                   child: const Icon(
                     Icons.directions_car,
-                    color: Color(0xFF537FC7),
+                    color: AppColors.primary,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -237,7 +238,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       Text(
                         'GOOD MORNING',
                         style: TextStyle(
-                          color: Color(0xFF6D7787),
+                          color: AppColors.textSecondary,
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1,
@@ -265,7 +266,7 @@ class _DashboardPageState extends State<DashboardPage> {
             const Text(
               'Where to next?',
               style: TextStyle(
-                color: Color(0xFF17243A),
+                color: AppColors.textPrimary,
                 fontSize: 23,
                 fontWeight: FontWeight.bold,
               ),
@@ -273,7 +274,7 @@ class _DashboardPageState extends State<DashboardPage> {
             const SizedBox(height: 5),
             const Text(
               'Pick a place and we will find the ride.',
-              style: TextStyle(color: Color(0xFF6D7787), fontSize: 13),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
             ),
             const SizedBox(height: 16),
 
@@ -282,13 +283,13 @@ class _DashboardPageState extends State<DashboardPage> {
               onTap: selectLocation,
               child: Row(
                 children: [
-                  const Icon(Icons.location_on, color: Color(0xFF537FC7)),
+                  const Icon(Icons.location_on, color: AppColors.primary),
                   const SizedBox(width: 5),
                   Expanded(
                     child: Text(
                       selectedLocation ?? 'Kathmandu, Nepal',
                       style: TextStyle(
-                        color: Colors.grey.shade700,
+                        color: AppColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -304,11 +305,11 @@ class _DashboardPageState extends State<DashboardPage> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.surface,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF17243A).withValues(alpha: 0.05),
+                    color: AppColors.primaryDark.withValues(alpha: 0.05),
                     blurRadius: 18,
                     offset: const Offset(0, 7),
                   ),
@@ -321,15 +322,15 @@ class _DashboardPageState extends State<DashboardPage> {
                     onTap: selectLocation,
                     child: Row(
                       children: [
-                        const Icon(Icons.search, color: Color(0xFF537FC7)),
+                        const Icon(Icons.search, color: AppColors.primary),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             selectedLocation ?? 'Where do you want to go?',
                             style: TextStyle(
                               color: selectedLocation == null
-                                  ? Colors.grey
-                                  : Colors.black87,
+                                  ? AppColors.textSecondary
+                                  : AppColors.textPrimary,
                             ),
                           ),
                         ),
@@ -354,7 +355,7 @@ class _DashboardPageState extends State<DashboardPage> {
                               ? 'Select date'
                               : DateFormat('dd MMM yyyy').format(selectedDate!),
                           style: const TextStyle(
-                            color: Color(0xFF537FC7),
+                            color: AppColors.primary,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -370,8 +371,8 @@ class _DashboardPageState extends State<DashboardPage> {
                     child: ElevatedButton(
                       onPressed: searchVehicles,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF537FC7),
-                        foregroundColor: Colors.white,
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: AppColors.surface,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -392,7 +393,7 @@ class _DashboardPageState extends State<DashboardPage> {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF17243A), Color(0xFF315DB5)],
+                  colors: [AppColors.primaryDark, AppColors.primary],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -453,9 +454,11 @@ class _DashboardPageState extends State<DashboardPage> {
                         selectedCategory = category;
                       });
                     },
-                    selectedColor: const Color(0xFF537FC7),
+                    selectedColor: AppColors.primaryLight,
                     labelStyle: TextStyle(
-                      color: isSelected ? Colors.white : Colors.black87,
+                      color: isSelected
+                          ? AppColors.surface
+                          : AppColors.textPrimary,
                     ),
                   );
                 },

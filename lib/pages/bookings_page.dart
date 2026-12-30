@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+
 class BookingsPage extends StatelessWidget {
   const BookingsPage({super.key});
 
@@ -11,8 +13,8 @@ class BookingsPage extends StatelessWidget {
       price: 'NPR 9,000',
       image: 'assets/images/hyundai image.jpg',
       status: 'Upcoming',
-      statusColor: Color(0xFFE8F1FF),
-      statusTextColor: Color(0xFF315DB5),
+      statusColor: AppColors.primarySoft,
+      statusTextColor: AppColors.primary,
     ),
     _Booking(
       vehicle: 'TVS Apache',
@@ -21,8 +23,8 @@ class BookingsPage extends StatelessWidget {
       price: 'NPR 1,800',
       image: 'assets/images/bike images.jpg',
       status: 'Completed',
-      statusColor: Color(0xFFE9F6EF),
-      statusTextColor: Color(0xFF27835B),
+      statusColor: AppColors.background,
+      statusTextColor: AppColors.primaryDark,
     ),
   ];
 
@@ -40,13 +42,13 @@ class BookingsPage extends StatelessWidget {
         children: [
           const Text(
             'Keep track of your rides and upcoming trips.',
-            style: TextStyle(color: Color(0xFF6D7787)),
+            style: TextStyle(color: AppColors.textSecondary),
           ),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFF17243A),
+              color: AppColors.primaryDark,
               borderRadius: BorderRadius.circular(18),
             ),
             child: const Row(
@@ -86,7 +88,7 @@ class BookingsPage extends StatelessWidget {
               ),
               Text(
                 '${_bookings.length} bookings',
-                style: const TextStyle(color: Color(0xFF6D7787)),
+                style: const TextStyle(color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -119,7 +121,7 @@ class BookingsPage extends StatelessWidget {
                     errorBuilder: (_, _, _) => Container(
                       width: 92,
                       height: 82,
-                      color: const Color(0xFFE8EEFA),
+                      color: AppColors.primarySoft,
                       child: const Icon(Icons.directions_car),
                     ),
                   ),
@@ -140,7 +142,7 @@ class BookingsPage extends StatelessWidget {
                       Text(
                         booking.location,
                         style: const TextStyle(
-                          color: Color(0xFF6D7787),
+                          color: AppColors.textSecondary,
                           fontSize: 12,
                         ),
                       ),
@@ -174,7 +176,7 @@ class BookingsPage extends StatelessWidget {
                 const Icon(
                   Icons.calendar_month_outlined,
                   size: 17,
-                  color: Color(0xFF6D7787),
+                  color: AppColors.textSecondary,
                 ),
                 const SizedBox(width: 7),
                 Expanded(
@@ -187,7 +189,7 @@ class BookingsPage extends StatelessWidget {
                   booking.price,
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF315DB5),
+                    color: AppColors.primary,
                   ),
                 ),
               ],

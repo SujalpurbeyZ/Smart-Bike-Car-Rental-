@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+import 'login_page.dart';
+
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
@@ -26,7 +29,7 @@ class ProfilePage extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF537FC7), Color(0xFF315DB5)],
+                colors: [AppColors.primaryLight, AppColors.primary],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -39,7 +42,7 @@ class ProfilePage extends StatelessWidget {
                   backgroundColor: Colors.white,
                   child: Icon(
                     Icons.person_rounded,
-                    color: Color(0xFF537FC7),
+                    color: AppColors.primary,
                     size: 34,
                   ),
                 ),
@@ -135,8 +138,8 @@ class ProfilePage extends StatelessWidget {
           _ProfileOption(
             icon: Icons.logout_rounded,
             title: 'Log out',
-            iconColor: const Color(0xFFB54747),
-            onTap: () => _showNotice(context, 'Log out'),
+            iconColor: AppColors.primaryDark,
+            onTap: () => _logout(context),
           ),
         ],
       ),
@@ -146,6 +149,13 @@ class ProfilePage extends StatelessWidget {
   void _showNotice(BuildContext context, String title) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('$title is not available in this demo yet.')),
+    );
+  }
+
+  void _logout(BuildContext context) {
+    Navigator.of(context).pushAndRemoveUntil<void>(
+      MaterialPageRoute<void>(builder: (_) => const LoginPage()),
+      (_) => false,
     );
   }
 }
@@ -166,13 +176,16 @@ class _ProfileStat extends StatelessWidget {
             style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF17243A),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 3),
           Text(
             label,
-            style: const TextStyle(fontSize: 11, color: Color(0xFF6D7787)),
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -186,7 +199,7 @@ class _ProfileOption extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.subtitle,
-    this.iconColor = const Color(0xFF537FC7),
+    this.iconColor = AppColors.primary,
   });
 
   final IconData icon;
@@ -213,9 +226,15 @@ class _ProfileOption extends StatelessWidget {
           ? null
           : Text(
               subtitle!,
-              style: const TextStyle(fontSize: 11, color: Color(0xFF6D7787)),
+              style: const TextStyle(
+                fontSize: 11,
+                color: AppColors.textSecondary,
+              ),
             ),
-      trailing: const Icon(Icons.chevron_right_rounded, color: Colors.grey),
+      trailing: const Icon(
+        Icons.chevron_right_rounded,
+        color: AppColors.textSecondary,
+      ),
       onTap: onTap,
     );
   }

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+
 /// Main ride discovery page shown after a successful login.
 class FlexibleExpandedPage extends StatefulWidget {
   const FlexibleExpandedPage({super.key});
@@ -46,7 +48,7 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
         : _rides.where((ride) => ride.type == _selectedCategory).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FB),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -76,8 +78,8 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 0,
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: const Color(0xFF405EB8),
-        unselectedItemColor: Colors.black45,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.textSecondary,
         onTap: (index) {
           if (index != 0) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -110,7 +112,7 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
           height: 44,
           width: 44,
           decoration: BoxDecoration(
-            color: const Color(0xFF405EB8),
+            color: AppColors.primary,
             borderRadius: BorderRadius.circular(14),
           ),
           child: const Icon(Icons.directions_car_outlined, color: Colors.white),
@@ -126,7 +128,7 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
               ),
               Text(
                 'Your next ride starts here',
-                style: TextStyle(color: Colors.black54, fontSize: 12),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
             ],
           ),
@@ -151,13 +153,13 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF20212A),
+            color: AppColors.textPrimary,
           ),
         ),
         SizedBox(height: 6),
         Text(
           'Choose a car, bike, or scooter for your next trip.',
-          style: TextStyle(color: Colors.black54),
+          style: TextStyle(color: AppColors.textSecondary),
         ),
       ],
     );
@@ -201,10 +203,10 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
             label: Text(category),
             selected: selected,
             onSelected: (_) => setState(() => _selectedCategory = category),
-            selectedColor: const Color(0xFF405EB8),
+            selectedColor: AppColors.primary,
             backgroundColor: Colors.white,
             labelStyle: TextStyle(
-              color: selected ? Colors.white : Colors.black87,
+              color: selected ? AppColors.surface : AppColors.textPrimary,
             ),
             showCheckmark: false,
           );
@@ -248,7 +250,7 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
                           Icon(
                             Icons.location_on_outlined,
                             size: 15,
-                            color: Colors.grey.shade600,
+                            color: AppColors.textSecondary,
                           ),
                           const SizedBox(width: 3),
                           Expanded(
@@ -256,7 +258,7 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
                               ride.location,
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Colors.black54,
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ),
@@ -265,17 +267,13 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Icon(
-                            ride.icon,
-                            size: 16,
-                            color: const Color(0xFF405EB8),
-                          ),
+                          Icon(ride.icon, size: 16, color: AppColors.primary),
                           const SizedBox(width: 5),
                           Text(
                             ride.type,
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Colors.black54,
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ],
@@ -291,12 +289,15 @@ class _FlexibleExpandedPageState extends State<FlexibleExpandedPage> {
                       ride.price,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF405EB8),
+                        color: AppColors.primary,
                       ),
                     ),
                     const Text(
                       'per day',
-                      style: TextStyle(fontSize: 11, color: Colors.black54),
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-
 class MyTextFormFieldWidget extends StatelessWidget {
   final String hintText;
   final TextEditingController controller;
@@ -21,13 +20,13 @@ class MyTextFormFieldWidget extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         filled: true,
-        fillColor: Colors.white,
+        fillColor: Theme.of(context).colorScheme.surface,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 15,
-          vertical: 14,
+          horizontal: 16,
+          vertical: 13,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide.none,
         ),
       ),

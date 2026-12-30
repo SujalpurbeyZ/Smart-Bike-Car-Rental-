@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
 
 class SimpleTabPage extends StatelessWidget {
   final String title;
@@ -22,7 +23,7 @@ class SimpleTabPage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 65, color: const Color(0xFF2455FF)),
+              Icon(icon, size: 65, color: AppColors.primary),
               const SizedBox(height: 18),
               Text(
                 title,
@@ -35,7 +36,10 @@ class SimpleTabPage extends StatelessWidget {
               Text(
                 subtitle,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.grey, fontSize: 15),
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 15,
+                ),
               ),
             ],
           ),

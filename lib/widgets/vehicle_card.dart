@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+
 class VehicleCard extends StatelessWidget {
   final String name;
   final String type;
@@ -26,7 +28,7 @@ class VehicleCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
+            color: AppColors.primaryDark.withValues(alpha: 0.08),
             blurRadius: 12,
             offset: const Offset(0, 5),
           ),
@@ -73,7 +75,10 @@ class VehicleCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   type,
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                  ),
                 ),
                 const SizedBox(height: 10),
 
@@ -82,7 +87,11 @@ class VehicleCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.star, color: Colors.orange, size: 17),
+                        const Icon(
+                          Icons.star,
+                          color: AppColors.primaryLight,
+                          size: 17,
+                        ),
                         const SizedBox(width: 4),
                         Text(rating),
                       ],
@@ -94,7 +103,7 @@ class VehicleCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.end,
                         style: const TextStyle(
-                          color: Color(0xFF537FC7),
+                          color: AppColors.primary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -112,8 +121,12 @@ class VehicleCard extends StatelessWidget {
   Widget _imageFallback() {
     return Container(
       height: 135,
-      color: Colors.grey.shade200,
-      child: const Icon(Icons.directions_car, size: 50),
+      color: AppColors.primarySoft,
+      child: const Icon(
+        Icons.directions_car,
+        size: 50,
+        color: AppColors.primary,
+      ),
     );
   }
 }

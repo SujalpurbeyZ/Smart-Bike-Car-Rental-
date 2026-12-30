@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/vehicle_model.dart';
+import '../theme/app_colors.dart';
 
 class BookingSearchCard extends StatelessWidget {
   final VehicleCategory selectedCategory;
@@ -45,7 +46,7 @@ class BookingSearchCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xFF345CA9),
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(27),
       ),
       child: Column(
@@ -62,7 +63,7 @@ class BookingSearchCard extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       decoration: BoxDecoration(
-                        color: active ? Colors.white : const Color(0xFF1D3158),
+                        color: active ? Colors.white : AppColors.primaryDark,
                         borderRadius: BorderRadius.circular(25),
                       ),
                       alignment: Alignment.center,
@@ -70,7 +71,7 @@ class BookingSearchCard extends StatelessWidget {
                         labels[index],
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: active ? Colors.black : Colors.white,
+                          color: active ? AppColors.primary : Colors.white,
                         ),
                       ),
                     ),
@@ -96,7 +97,7 @@ class BookingSearchCard extends StatelessWidget {
                 children: [
                   const Icon(
                     Icons.location_on,
-                    color: Color(0xFF2455FF),
+                    color: AppColors.primary,
                     size: 28,
                   ),
                   const SizedBox(width: 12),
@@ -106,7 +107,10 @@ class BookingSearchCard extends StatelessWidget {
                       children: [
                         const Text(
                           'PICKUP LOCATION',
-                          style: TextStyle(fontSize: 11, color: Colors.grey),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -159,7 +163,7 @@ class BookingSearchCard extends StatelessWidget {
             child: ElevatedButton(
               onPressed: onSearch,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF86A9DD),
+                backgroundColor: AppColors.primaryLight,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
@@ -223,7 +227,7 @@ class _DateTile extends StatelessWidget {
                 label,
                 style: const TextStyle(
                   fontSize: 10,
-                  color: Colors.grey,
+                  color: AppColors.textSecondary,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -242,7 +246,7 @@ class _DateTile extends StatelessWidget {
               const SizedBox(height: 3),
               const Text(
                 'Tap to change',
-                style: TextStyle(fontSize: 9, color: Colors.grey),
+                style: TextStyle(fontSize: 9, color: AppColors.textSecondary),
               ),
             ],
           ),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
 
 class OnboardingIndicator extends StatelessWidget {
   final int currentIndex;
@@ -17,8 +18,8 @@ class OnboardingIndicator extends StatelessWidget {
           width: currentIndex == index ? 20 : 6,
           decoration: BoxDecoration(
             color: currentIndex == index
-                ? const Color(0xFF344FA7)
-                : Colors.grey.shade400,
+                ? AppColors.primary
+                : AppColors.primarySoft,
             borderRadius: BorderRadius.circular(10),
           ),
         );

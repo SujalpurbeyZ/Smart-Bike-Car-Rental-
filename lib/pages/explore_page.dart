@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/vehicle_model.dart';
+import '../theme/app_colors.dart';
 
 class ExplorePage extends StatefulWidget {
   const ExplorePage({super.key});
@@ -46,7 +47,7 @@ class _ExplorePageState extends State<ExplorePage> {
         children: [
           const Text(
             'Your next journey starts here.',
-            style: TextStyle(color: Color(0xFF6D7787)),
+            style: TextStyle(color: AppColors.textSecondary),
           ),
           const SizedBox(height: 18),
           TextField(
@@ -78,10 +79,12 @@ class _ExplorePageState extends State<ExplorePage> {
                   showCheckmark: false,
                   onSelected: (_) =>
                       setState(() => _selectedCategory = category),
-                  selectedColor: const Color(0xFF537FC7),
-                  backgroundColor: Colors.white,
+                  selectedColor: AppColors.primary,
+                  backgroundColor: AppColors.surface,
                   labelStyle: TextStyle(
-                    color: isSelected ? Colors.white : const Color(0xFF344054),
+                    color: isSelected
+                        ? AppColors.surface
+                        : AppColors.textPrimary,
                     fontWeight: FontWeight.w600,
                   ),
                 );
@@ -99,7 +102,7 @@ class _ExplorePageState extends State<ExplorePage> {
               ),
               Text(
                 '${vehicles.length} rides',
-                style: const TextStyle(color: Color(0xFF6D7787)),
+                style: const TextStyle(color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -109,7 +112,11 @@ class _ExplorePageState extends State<ExplorePage> {
               padding: EdgeInsets.symmetric(vertical: 52),
               child: Column(
                 children: [
-                  Icon(Icons.search_off_rounded, size: 42, color: Colors.grey),
+                  Icon(
+                    Icons.search_off_rounded,
+                    size: 42,
+                    color: AppColors.primaryLight,
+                  ),
                   SizedBox(height: 10),
                   Text('No vehicles match your search.'),
                 ],
@@ -141,7 +148,7 @@ class _ExplorePageState extends State<ExplorePage> {
                 fit: BoxFit.cover,
                 errorBuilder: (_, _, _) => Container(
                   height: 170,
-                  color: const Color(0xFFE8EEFA),
+                  color: AppColors.primarySoft,
                   child: const Icon(Icons.directions_car, size: 45),
                 ),
               ),
@@ -193,7 +200,10 @@ class _ExplorePageState extends State<ExplorePage> {
                         ),
                       ),
                     ),
-                    const Icon(Icons.star_rounded, color: Color(0xFFFFB547)),
+                    const Icon(
+                      Icons.star_rounded,
+                      color: AppColors.primaryLight,
+                    ),
                     const SizedBox(width: 3),
                     Text(vehicle.rating.toStringAsFixed(1)),
                   ],
@@ -204,27 +214,30 @@ class _ExplorePageState extends State<ExplorePage> {
                     const Icon(
                       Icons.location_on_outlined,
                       size: 16,
-                      color: Color(0xFF6D7787),
+                      color: AppColors.textSecondary,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       vehicle.location,
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF6D7787),
+                        color: AppColors.textSecondary,
                       ),
                     ),
                     const Spacer(),
                     Text(
                       'NPR ${vehicle.pricePerDay}',
                       style: const TextStyle(
-                        color: Color(0xFF315DB5),
+                        color: AppColors.primary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const Text(
                       ' / day',
-                      style: TextStyle(fontSize: 11, color: Color(0xFF6D7787)),
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
